@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Latest Car Rental - Register</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <!-- Same header for consistency -->
+    <header class="site-header">
+        <div class="logo-area">
+            <div class="logo-icon">🚗</div>
+            <div class="logo-text">
+                <span class="logo-main">LATEST CAR RENTAL</span>
+                <span class="logo-tagline">Drive Freedom</span>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Login</a>
+            <a href="register.html" class="active-link">Register</a>
+            <a href="cart.html" class="cart-link">
+                Cart (<span id="cart-count">0</span>)
+            </a>
+        </nav>
+    </header>
+
+    <main class="form-page">
+        <section class="form-card wide">
+            <h1>Create an Account</h1>
+            <p class="form-intro">
+                Register to make booking faster and keep track of your rentals.
+            </p>
+
+            <!-- Error area for JS messages -->
+            <div id="register-error" class="form-error" aria-live="polite"></div>
+
+            <form id="registerForm" novalidate>
+                <div class="form-group">
+                    <label for="reg-fullname">Full Name</label>
+                    <input type="text" id="reg-fullname" name="fullname" placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-dob">Date of Birth</label>
+                    <input type="date" id="reg-dob" name="dob">
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" name="email" placeholder="example@domain.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-username">Username</label>
+                    <input type="text" id="reg-username" name="username" placeholder="Choose a username">
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" name="password" placeholder="At least 8 characters">
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-confirm-password">Confirm Password</label>
+                    <input type="password" id="reg-confirm-password" name="confirmPassword" placeholder="Re-type password">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                    <button type="reset" class="btn btn-secondary">Clear</button>
+                </div>
+
+                <p class="form-note">
+                    Already have an account?
+                    <a href="login.html">Login here</a>.
+                </p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 Latest Car Rental. All rights reserved.</p>
+        <p>Contact: 876-859-6972 | 658-209-4138 • Pickup: Kingston, St. Ann &amp; St. Mary</p>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>

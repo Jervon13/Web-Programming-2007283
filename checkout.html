@@ -1,0 +1,154 @@
+// ================================
+// IA2 Q2 - CART DISPLAY & TOTALS
+// ================================
+
+/**
+ * IA2 Q2 - Calculates subtotal, discount, tax, and total for the cart.
+ * Discount rule (example): 10% off if subtotal >= 30,000 JMD.
+ * Tax: 15% of (subtotal - discount).
+ */
+function getCartTotals() {
+    let subtotal = 0;
+
+    cart.forEach(item => {
+        subtotal += item.price * item.quantity;
+    });
+
+    let discount = 0;
+    if (subtotal >= 30000) {
+        discount = subtotal * 0.10; // 10% discount
+    }
+
+    const taxableAmount = subtotal - discount;
+    const tax = taxableAmount * 0.15; // 15% tax
+    const total = taxableAmount + tax;
+
+    return {
+        subtotal: subtotal,
+        discount: discount,
+        tax: tax,
+        total: total
+    };
+}
+
+/**
+ * IA2 Q2 - Renders the cart items into the cart table.
+ */
+function renderCart() {
+    const tbody = document.getElementById('cart-body');
+    const subtotalSpan = document.getElementById('cart-subtotal');
+    const discountSpan = document.getElementById('cart-discount');
+    const taxSpan = document.getElementById('cart-tax');
+    const totalSpan = document.getElementById('cart-total');
+
+    // If we're not on the cart page, exit quietly
+    if (!tbody || !subtotalSpan || !discountSpan || !taxSpan || !totalSpan) {
+        return;
+    }
+
+    loadCartFromStorage();
+
+    // Clear existing rows
+    tbody.innerHTML = "";
+
+    if (cart.length === 0) {
+        const row = document.createElement('tr');
+        const cell = document.createElement('td');
+        cell.colSpan = 4;
+        cell.textContent = "Your cart is empty.";
+        row.appendChild(cell);
+        tbody.appendChild(row);
+
+        subtotalSpan.textContent = "0";
+        discountSpan.textContent = "0";
+        taxSpan.textContent = "0";
+        totalSpan.textContent = "0";
+        return;
+    }
+
+    // Build table rows
+    cart.forEach(item => {
+        const row = document.createElement('tr');
+
+        // Vehicle name
+        const nameCell = document.createElement('td');
+        nameCell.textContent = item.name;
+        row.appendChild(nameCell);
+
+        // Price per day
+        const priceCell = document.createElement('td');
+        priceCell.textContent = item.price.toFixed(2);
+        row.appendChild(priceCell);
+
+        // Quantity / days (editable)
+        const qtyCell = document.createElement('td');
+        const qtyInput = document.createElement('input');
+        qtyInput.type = "number";
+        qtyInput.min = "1";
+        qtyInput.value = item.quantity;
+        qtyInput.classList.add('cart-qty-input');
+
+        // When quantity changes, update cart and re-render totals
+        qtyInput.addEventListener('change', function () {
+            const newQty = Number(this.value);
+            if (newQty >= 1) {
+                item.quantity = newQty;
+                saveCartToStorage();
+                updateCartCount();
+                renderCart();
+            }
+        });
+
+        qtyCell.appendChild(qtyInput);
+        row.appendChild(qtyCell);
+
+        // Sub-total for that vehicle
+        const subTotalCell = document.createElement('td');
+        const itemSubTotal = item.price * item.quantity;
+        subTotalCell.textContent = itemSubTotal.toFixed(2);
+        row.appendChild(subTotalCell);
+
+        tbody.appendChild(row);
+    });
+
+    // Update totals
+    const totals = getCartTotals();
+    subtotalSpan.textContent = totals.subtotal.toFixed(2);
+    discountSpan.textContent = "-" + totals.discount.toFixed(2);
+    taxSpan.textContent = totals.tax.toFixed(2);
+    totalSpan.textContent = totals.total.toFixed(2);
+}
+
+/**
+ * IA2 Q2 - Sets up buttons on the cart page.
+ */
+function setupCartPage() {
+    const clearBtn = document.getElementById('btn-clear-cart');
+    const checkoutBtn = document.getElementById('btn-checkout');
+    const closeBtn = document.getElementById('btn-close-cart');
+
+    // Only run on cart.html
+    if (!clearBtn || !checkoutBtn || !closeBtn) {
+        return;
+    }
+
+    clearBtn.addEventListener('click', function () {
+        cart = [];
+        saveCartToStorage();
+        updateCartCount();
+        renderCart();
+    });
+
+    checkoutBtn.addEventListener('click', function () {
+        // Go to checkout page
+        window.location.href = "checkout.html";
+    });
+
+    closeBtn.addEventListener('click', function () {
+        // Go back to home/products
+        window.location.href = "index.html";
+    });
+
+    // Initial render
+    renderCart();
+}

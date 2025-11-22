@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Latest Car Rental - Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <!-- Same header as index.html for consistency -->
+    <header class="site-header">
+        <div class="logo-area">
+            <div class="logo-icon">🚗</div>
+            <div class="logo-text">
+                <span class="logo-main">LATEST CAR RENTAL</span>
+                <span class="logo-tagline">Drive Freedom</span>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="login.html" class="active-link">Login</a>
+            <a href="register.html">Register</a>
+            <a href="cart.html" class="cart-link">
+                Cart (<span id="cart-count">0</span>)
+            </a>
+        </nav>
+    </header>
+
+    <main class="form-page">
+        <section class="form-card">
+            <h1>Login</h1>
+            <p class="form-intro">
+                Please enter your username and password to access your account.
+            </p>
+
+            <!-- Error messages appear here -->
+            <div id="login-error" class="form-error" aria-live="polite"></div>
+
+            <form id="loginForm" novalidate>
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input 
+                        type="text" 
+                        id="login-username" 
+                        name="username" 
+                        placeholder="Enter username"
+                        autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input 
+                        type="password" 
+                        id="login-password" 
+                        name="password" 
+                        placeholder="Enter password"
+                        autocomplete="current-password">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    <button type="reset" class="btn btn-secondary">Clear</button>
+                </div>
+
+                <p class="form-note">
+                    Don’t have an account?
+                    <a href="register.html">Register here</a>.
+                </p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 Latest Car Rental. All rights reserved.</p>
+        <p>Contact: 876-859-6972 | 658-209-4138 • Pickup: Kingston, St. Ann &amp; St. Mary</p>
+    </footer>
+
+    <!-- External JS -->
+    <script src="../script.js"></script>
+</body>
+</html>

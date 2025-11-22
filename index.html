@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Latest Car Rental - Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Link to global stylesheet (note the .. because HTML is inside Codes/) -->
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <!-- HEADER & NAVBAR -->
+    <header class="site-header">
+        <div class="logo-area">
+            <div class="logo-icon">🚗</div>
+            <div class="logo-text">
+                <span class="logo-main">LATEST CAR RENTAL</span>
+                <span class="logo-tagline">Driven By Freedom</span>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <a href="index.html" class="active-link">Home</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="cart.html" class="cart-link">
+                Cart (<span id="cart-count">0</span>)
+            </a>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Drive Freedom with Latest Car Rental</h1>
+                <p>Affordable, reliable vehicles ready when you are.</p>
+                <a href="cart.html" class="btn btn-primary">Book Now</a>
+            </div>
+            <div class="hero-image">
+                <img src="../Assets/images/automotive (Flyer).png" alt="Car rental promotional banner">
+            </div>
+        </section>
+
+        <!-- PRODUCTS SECTION -->
+        <section class="products-section">
+            <h2>Available Vehicles</h2>
+
+            <div class="products-grid">
+                <!-- Toyota Axio -->
+                <article class="product-card">
+                    <img src="../Assets/images/axio.jpg" alt="Toyota Axio 2018" class="product-image">
+                    <h3>Toyota Axio 2018</h3>
+                    <p class="price">JMD $8,500 / day</p>
+                    <ul class="product-features">
+                        <li>Automatic transmission</li>
+                        <li>Air conditioning</li>
+                        <li>Fuel efficient</li>
+                    </ul>
+                    <button
+                        class="btn add-to-cart"
+                        data-id="axio2018"
+                        data-name="Toyota Axio 2018"
+                        data-price="8500">
+                        Add to Cart
+                    </button>
+                </article>
+
+                <!-- Toyota Vitz -->
+                <article class="product-card">
+                    <img src="../Assets/images/vitz.jpg" alt="Toyota Vitz 2013" class="product-image">
+                    <h3>Toyota Vitz 2013</h3>
+                    <p class="price">JMD $7,000 / day</p>
+                    <ul class="product-features">
+                        <li>Compact &amp; easy to park</li>
+                        <li>Great on gas</li>
+                        <li>Perfect for students</li>
+                    </ul>
+                    <button
+                        class="btn add-to-cart"
+                        data-id="vitz2013"
+                        data-name="Toyota Vitz 2013"
+                        data-price="7000">
+                        Add to Cart
+                    </button>
+                </article>
+
+                <!-- Toyota Probox -->
+                <article class="product-card">
+                    <img src="../Assets/images/probox.jpeg" alt="Toyota Probox 2017" class="product-image">
+                    <h3>Toyota Probox 2017</h3>
+                    <p class="price">JMD $9,000 / day</p>
+                    <ul class="product-features">
+                        <li>Spacious cargo area</li>
+                        <li>Ideal for families or small business</li>
+                        <li>Comfortable ride</li>
+                    </ul>
+                    <button
+                        class="btn add-to-cart"
+                        data-id="probox2017"
+                        data-name="Toyota Probox 2017"
+                        data-price="9000">
+                        Add to Cart
+                    </button>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <p>&copy; 2025 Latest Car Rental. All rights reserved.</p>
+        <p>Contact: 876-859-6972 | 658-209-4138 • Pickup: Kingston, St. Ann &amp; St. Mary</p>
+    </footer>
+
+    <!-- Global JavaScript file -->
+    <script src="../script.js"></script>
+</body>
+</html>
